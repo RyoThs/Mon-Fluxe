@@ -221,6 +221,16 @@ body {
 .programme .barre-xp { margin: 10px 0 12px; }
 .programme-boutons { display: flex; gap: 10px; }
 .programme-boutons > * { flex: 1; }
+/* Liste des autres programmes */
+.programme-liste { margin-top: 14px; }
+.programme-liste summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: 14px; padding: 6px 0; }
+.programme-choix { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 12px 14px; border-radius: 16px; background: var(--carte); border: 1px solid var(--trait); box-shadow: var(--ombre-petite); }
+.programme-choix b { display: block; font-size: 15px; }
+.programme-choix span { display: block; margin-top: 2px; color: var(--discret); font-size: 13px; }
+/* Défi 30 jours */
+.defi-choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.puce-defi { padding: 11px 4px; border-radius: 999px; background: var(--carte); border: 1px solid var(--trait); font-weight: 600; font-size: 14px; box-shadow: var(--ombre-petite); }
+.defi-alerte { margin: 6px 0 2px; color: #d64545; font-size: 14px; font-weight: 600; }
 .suggestion { flex-direction: column; align-items: stretch; }
 .suggestion-texte { font-weight: 600; font-size: 15px; }
 .bouton-reprendre { white-space: nowrap; }
