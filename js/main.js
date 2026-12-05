@@ -7,6 +7,7 @@ updateUI();
 afficherOptionEchauffement();
 afficherNiveau();
 afficherProgramme();
+afficherDefi();
 checkBackup();
 
 // Hors ligne : enregistre le service worker (sw.js), qui garde une copie de l'app

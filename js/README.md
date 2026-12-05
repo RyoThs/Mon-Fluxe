@@ -18,6 +18,7 @@ Depuis la v1.1.0, le code est rangé en petits fichiers, chargés **dans cet ord
 | `journal.js` | Écran Journal : chiffres, graphique de la semaine, liste ; cloison si l'affichage plante |
 | `seance.js` | Séance : choix, génération, exercice suivant, « À suivre », Plus facile, Quitter, fin (XP, niveau), reprise, guide « ? » |
 | `programme.js` | Programme « Débuter en 4 semaines » (clé `fluxe_programme`) |
+| `defis.js` | Défis 30 jours : objectif du jour, validation une fois par jour, retour au jour 1 si un jour est manqué (clé `fluxe_defis`) |
 | `sauvegarde.js` | Export / import de la progression (fichier JSON), partage d'un fichier |
 | `rappels.js` | Rappels (fichier calendrier .ics) et passerelle vers Fluxe Suivi |
 | `actions.js` | Aiguillage : chaque bouton porte un `data-act`, ce fichier dit quoi faire |

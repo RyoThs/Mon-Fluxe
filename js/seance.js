@@ -151,11 +151,15 @@ function nextStep() {
     }
 }
 
+// Ajoute de l'XP. Passage de niveau : il faut « niveau × 100 » XP ; le surplus est gardé (plusieurs niveaux d'un coup possibles)
+function gagnerXP(points) {
+    userData.xp += points;
+    while (userData.xp >= userData.lvl * 100) { userData.xp -= userData.lvl * 100; userData.lvl++; }
+}
+
 function finishWithFeedback(mood) {
     const faits = vraisExercices(currentWorkout); // l'échauffement et les étirements ne comptent pas
-    userData.xp += faits * 15;
-    // Passage de niveau : il faut « niveau × 100 » XP ; le surplus est gardé (plusieurs niveaux d'un coup possibles)
-    while (userData.xp >= userData.lvl * 100) { userData.xp -= userData.lvl * 100; userData.lvl++; }
+    gagnerXP(faits * 15);
     userData.logs.push({ date: new Date().toISOString(), mood: mood, count: faits, niveau: levelKey });
     userData.streak++;
     Storage.set('fluxe_user_v1', userData);
