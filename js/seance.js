@@ -55,17 +55,33 @@ function toggleExpress() {
     document.getElementById('express-toggle').classList.toggle('actif');
 }
 
-// Crée la séance : 3 exercices par groupe (groupes choisis sur l'accueil, ou imposés par le programme)
-function generateWorkout(groupes = selectedMuscles, { programme = false } = {}) {
-    if (groupes.length === 0) return afficherMessage('Choisis au moins un groupe musculaire');
+// Retrouve un exercice par son nom, avec son groupe (m) et son niveau (niv) ; null s'il n'existe pas
+function trouverExercice(nom) {
+    for (const m of Object.keys(exerciseLibrary)) for (const niv of NIVEAUX) {
+        const e = exerciseLibrary[m][niv].find(x => x.n === nom);
+        if (e) return { ...e, m, niv };
+    }
+    return null;
+}
+
+/* Crée la séance : 3 exercices par groupe (groupes choisis sur l'accueil, ou imposés par le programme).
+   Options des programmes : exercices = liste précise de noms (gardés dans l'ordre), parGroupe = nombre par groupe,
+   multiplicateur = progression de la semaine (répétitions ou secondes en hausse). */
+function generateWorkout(groupes = selectedMuscles, { programme = false, exercices = null, parGroupe = 3, multiplicateur = 1 } = {}) {
+    if (groupes.length === 0 && !exercices) return afficherMessage('Choisis au moins un groupe musculaire');
     seanceDuProgramme = programme;
-    currentWorkout = [];
-    groupes.forEach(m => {
-        // m = groupe et niv = niveau : servent au bouton « Plus facile »
-        currentWorkout.push(...melanger(exerciseLibrary[m][levelKey]).slice(0, 3).map(e => ({ ...e, m, niv: levelKey })));
-    });
-    // Mélange pour ne pas faire tous les exercices du même muscle à la suite
-    currentWorkout = melanger(currentWorkout);
+    if (exercices) {
+        currentWorkout = exercices.map(trouverExercice).filter(Boolean);
+    } else {
+        currentWorkout = [];
+        groupes.forEach(m => {
+            // m = groupe et niv = niveau : servent au bouton « Plus facile »
+            currentWorkout.push(...melanger(exerciseLibrary[m][levelKey]).slice(0, parGroupe).map(e => ({ ...e, m, niv: levelKey })));
+        });
+        // Mélange pour ne pas faire tous les exercices du même muscle à la suite
+        currentWorkout = melanger(currentWorkout);
+    }
+    if (multiplicateur !== 1) currentWorkout = currentWorkout.map(e => ({ ...e, r: Math.max(1, Math.round(e.r * multiplicateur)) }));
     // Mode Express : moitié de la séance (arrondi au supérieur), 6 exercices au maximum
     if (isExpress && !programme) currentWorkout = currentWorkout.slice(0, Math.min(Math.ceil(currentWorkout.length / 2), EXPRESS_MAX));
     currentWorkout = ajouterEchauffement(currentWorkout);
